@@ -1,0 +1,7 @@
+# OAuth Integration : Common OAuth Vulnerabilities
+
+
+**CSRF and the state Parameter: Explain how an attacker could perform a Cross-Site Request Forgery (CSRF) attack on an OAuth flow. How does using the state parameter, as recommended, prevent this specific attack?**
+
+> An attacker performs a CSRF attack by using a valid unused authorization code from their account and then putting it somewhere the victim's browser will load. The attacker can get the victim's browser to load the URL by using different methods such as a phishing link, malicious ads, a compromised website, or HTML emails. The attacker can also use a page the victim already visits without controlling the page, by posting content through a normal site feature, like a forum post or comment that displays an image from a URL. 
+The victim never starts a OAuth flow, the victim's browser just sends a brand-new request with the victim's session cookie and the attacker's code. The state parameter prevents this attack by letting the client check to see if the browser sending the authorization code is the same browser that started the OAuth flow. The client creates a random value that is saved in the user's session and sent along with the authorization request. The provider sends the same value back on the redirect, and the client compares the state in the callback URL to the one saved in the session. If the values are missing or don't match, the client rejects the request before the authorization code is ever exchanged.
